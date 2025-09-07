@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yay Travel — AI Travel Orchestrator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#EFF6FF', 100: '#DBEAFE', 200: '#BFDBFE', 300: '#93C5FD',
+              400: '#60A5FA', 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8',
+              800: '#1E40AF', 900: '#1E3A8A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark light; }
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; }
+    .glass { backdrop-filter: blur(14px); background: rgba(255,255,255,0.08); }
+    .shine { position: relative; overflow: hidden; }
+    .shine::after { content: ""; position: absolute; top: -100%; left: -100%; width: 200%; height: 200%; background: conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.10), transparent 30%); transform: rotate(0.125turn); animation: rotate 6s linear infinite; }
+    @keyframes rotate { to { transform: rotate(1.125turn); } }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <!-- Hero -->
+  <section class="relative h-[90vh] flex items-center">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary-900/40 via-slate-900 to-slate-950"></div>
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full blur-3xl opacity-20 shine"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass ring-1 ring-white/10 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-sm text-slate-300">AI Travel Orchestrator</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+          Plan, Book, and Manage trips with
+          <span class="bg-gradient-to-br from-primary-300 via-primary-500 to-emerald-400 bg-clip-text text-transparent">one conversation</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+          Multi-agent system connecting flights, hotels, payments, WhatsApp, and more. Built on FastAPI, LangChain, and Chroma.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/docs" class="px-5 py-3 rounded-xl bg-primary-600 hover:bg-primary-500 transition font-semibold">Explore API</a>
+          <a href="https://yay.travel" target="_blank" class="px-5 py-3 rounded-xl border border-white/10 hover:border-white/20 transition">Visit Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl glass ring-1 ring-white/10">
+          <div class="text-primary-400 text-3xl">✈️</div>
+          <h3 class="mt-4 text-xl font-semibold">Flights & Hotels</h3>
+          <p class="mt-2 text-slate-300">Search, compare, and book with agentic workflows and verified tools.</p>
+        </div>
+        <div class="p-6 rounded-2xl glass ring-1 ring-white/10">
+          <div class="text-primary-400 text-3xl">💳</div>
+          <h3 class="mt-4 text-xl font-semibold">Checkout & Payments</h3>
+          <p class="mt-2 text-slate-300">Stripe-powered checkout with webhooks and waitlist subscriptions.</p>
+        </div>
+        <div class="p-6 rounded-2xl glass ring-1 ring-white/10">
+          <div class="text-primary-400 text-3xl">💬</div>
+          <h3 class="mt-4 text-xl font-semibold">WhatsApp Automation</h3>
+          <p class="mt-2 text-slate-300">Conversational trip planning with real-time status updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section class="py-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+      <h2 class="text-2xl md:text-3xl font-bold">Integrated Services</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="http://localhost:8001/docs" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">Global Tools API</div>
+          <p class="text-slate-400 text-sm mt-1">Search, memory, ChromaDB, contacts.</p>
+        </a>
+        <a href="http://localhost:8002/docs" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">Central Orchestrator</div>
+          <p class="text-slate-400 text-sm mt-1">Tool-calling agent and background tasks.</p>
+        </a>
+        <a href="http://localhost:8003" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">Payments Agent</div>
+          <p class="text-slate-400 text-sm mt-1">FastAPI booking microservice.</p>
+        </a>
+        <a href="http://localhost:8004" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">SERP MCP Server</div>
+          <p class="text-slate-400 text-sm mt-1">SERP API tools over MCP.</p>
+        </a>
+        <a href="http://localhost:8010/docs" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">Waitlist API</div>
+          <p class="text-slate-400 text-sm mt-1">Subscriptions and checkout.</p>
+        </a>
+        <a href="http://localhost:8005" class="p-6 rounded-xl glass block hover:ring-white/20 ring-1 ring-white/10">
+          <div class="font-semibold">WhatsApp Agent</div>
+          <p class="text-slate-400 text-sm mt-1">MCP bridge and monitoring.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 flex items-center justify-between text-sm text-slate-400">
+      <span>© <span id="year"></span> Yay Travel</span>
+      <a href="/docs" class="hover:text-slate-200">API Docs</a>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+</body>
+</html>
+
+
